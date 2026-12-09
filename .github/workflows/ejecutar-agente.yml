@@ -23,9 +23,17 @@ jobs:
           GOOGLE_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GOOGLE_GENAI_USE_VERTEXAI: "FALSE"
         run: |
+          # El modelo a veces responde 503 por alta demanda: se reintenta hasta 4 veces.
+          preguntar() {
+            for intento in 1 2 3 4; do
+              if adk run healthy_hints "$1"; then return 0; fi
+              echo "(intento $intento falló; reintentando en 30 s)"; sleep 30
+            done
+            return 1
+          }
           echo "=== Pregunta 1: clima ==="
-          adk run healthy_hints "¿Cómo está el clima en Pereira?"
+          preguntar "¿Cómo está el clima en Pereira?"
           echo "=== Pregunta 2: hora y clima (dos herramientas) ==="
-          adk run healthy_hints "¿Qué hora es en Bogotá y cómo está el clima allá?"
+          preguntar "¿Qué hora es en Bogotá y cómo está el clima allá?"
           echo "=== Pregunta 3: ciudad sin datos ==="
-          adk run healthy_hints "¿Y en Lima?"
+          preguntar "¿Y en Lima?"
