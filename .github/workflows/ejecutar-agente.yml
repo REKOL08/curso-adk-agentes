@@ -1,0 +1,31 @@
+name: Ejecutar agente ADK
+
+# Solo a mano. Usa el secreto del repo GEMINI_API_KEY (se pasa a ADK como GOOGLE_API_KEY).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  agente:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar ADK
+        run: pip install -r src/requirements.txt
+      - name: Preguntas de prueba al agente
+        working-directory: src
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_GENAI_USE_VERTEXAI: "FALSE"
+        run: |
+          echo "=== Pregunta 1: clima ==="
+          adk run healthy_hints "¿Cómo está el clima en Pereira?"
+          echo "=== Pregunta 2: hora y clima (dos herramientas) ==="
+          adk run healthy_hints "¿Qué hora es en Bogotá y cómo está el clima allá?"
+          echo "=== Pregunta 3: ciudad sin datos ==="
+          adk run healthy_hints "¿Y en Lima?"
