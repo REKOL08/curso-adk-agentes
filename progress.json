@@ -1,0 +1,41 @@
+{
+  "curso": "adk-agentes",
+  "titulo": "ADK: de los conceptos básicos a agentes multiherramienta (y multimodales)",
+  "repo": "REKOL08/curso-adk-agentes",
+  "url": "https://codelabs.developers.google.com/multi-tool-ai-agent-adk",
+  "estado": "no_iniciado",
+  "porcentaje": 0,
+  "actualizado": "2026-12-09",
+  "actividades": [
+    {
+      "id": "01-multiherramienta",
+      "titulo": "ADK: de los conceptos básicos a los agentes multiherramienta",
+      "tipo": "codelab",
+      "obligatoria": true,
+      "estado": "pendiente",
+      "fecha": null,
+      "evidencia": "",
+      "url": "https://codelabs.developers.google.com/multi-tool-ai-agent-adk"
+    },
+    {
+      "id": "02-multimodal-parte-1",
+      "titulo": "ADK con interacción de herramientas multimodales: parte 1 (herramienta personalizada con devoluciones de llamada de modelos)",
+      "tipo": "codelab",
+      "obligatoria": true,
+      "estado": "pendiente",
+      "fecha": null,
+      "evidencia": "",
+      "url": "https://codelabs.developers.google.com/adk-multimodal-tool-part-1"
+    },
+    {
+      "id": "03-multimodal-parte-2",
+      "titulo": "ADK con interacción de herramientas multimodal: parte 2 (conjunto de herramientas de MCP con devoluciones de llamada)",
+      "tipo": "codelab",
+      "obligatoria": true,
+      "estado": "pendiente",
+      "fecha": null,
+      "evidencia": "",
+      "url": "https://codelabs.developers.google.com/adk-multimodal-tool-part-2"
+    }
+  ]
+}
