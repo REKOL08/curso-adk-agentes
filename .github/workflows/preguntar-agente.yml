@@ -1,0 +1,36 @@
+name: Preguntar al agente ADK
+
+# A mano: escribe una pregunta y se la envía al agente. Usa el secreto GEMINI_API_KEY.
+on:
+  workflow_dispatch:
+    inputs:
+      pregunta:
+        description: "Pregunta para el agente"
+        required: true
+        default: "¿Cómo está el clima en Lima?"
+
+permissions:
+  contents: read
+
+jobs:
+  preguntar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r src/requirements.txt
+      - name: Preguntar
+        working-directory: src
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_GENAI_USE_VERTEXAI: "FALSE"
+          PREGUNTA: ${{ inputs.pregunta }}
+        run: |
+          for intento in 1 2 3; do
+            if adk run healthy_hints "$PREGUNTA"; then exit 0; fi
+            echo "(intento $intento falló; reintentando en 20 s)"; sleep 20
+          done
+          exit 1
