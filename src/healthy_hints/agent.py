@@ -4,6 +4,7 @@ Dos herramientas de función: clima (datos de ejemplo, no reales) y hora actual
 por ciudad. El agente decide cuál usar según la pregunta.
 """
 import datetime
+import os
 from zoneinfo import ZoneInfo
 
 from google.adk.agents import Agent
@@ -58,7 +59,9 @@ def get_current_time(city: str) -> dict:
 
 
 root_agent = Agent(
-    model="gemini-2.5-flash",
+    # El codelab usa gemini-2.5-flash, pero la API devuelve 404 para cuentas nuevas (2026-12-09).
+    # Alias que sí respondió con esta clave; se puede cambiar con GEMINI_MODEL.
+    model=os.environ.get("GEMINI_MODEL", "gemini-flash-latest"),
     name="healthy_hints_agent",
     description="Agente que responde sobre el clima y la hora de algunas ciudades.",
     instruction=(
