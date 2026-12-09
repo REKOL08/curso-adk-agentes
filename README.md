@@ -16,11 +16,11 @@ Tres codelabs del Agent Development Kit (ADK): agente multiherramienta desde cer
 ## Progreso
 
 <!-- PROGRESO:INICIO -->
-**Avance: 0%** · estado: `no_iniciado` · actualizado: 2026-12-09
+**Avance: 0%** · estado: `en_curso` · actualizado: 2026-12-09
 
 | # | Actividad | Tipo | Req. | Estado | Fecha | Evidencia |
 |---|---|---|---|---|---|---|
-| 1 | ADK: de los conceptos básicos a los agentes multiherramienta | codelab | sí | ⬜ pendiente |  |  |
+| 1 | ADK: de los conceptos básicos a los agentes multiherramienta | codelab | sí | 🟡 en_curso | 2026-12-09 | notas/01-multiherramienta.md |
 | 2 | ADK con interacción de herramientas multimodales: parte 1 (herramienta personalizada con devoluciones de llamada de modelos) | codelab | sí | ⬜ pendiente |  |  |
 | 3 | ADK con interacción de herramientas multimodal: parte 2 (conjunto de herramientas de MCP con devoluciones de llamada) | codelab | sí | ⬜ pendiente |  |  |
 <!-- PROGRESO:FIN -->

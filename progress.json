@@ -3,7 +3,7 @@
   "titulo": "ADK: de los conceptos básicos a agentes multiherramienta (y multimodales)",
   "repo": "REKOL08/curso-adk-agentes",
   "url": "https://codelabs.developers.google.com/multi-tool-ai-agent-adk",
-  "estado": "no_iniciado",
+  "estado": "en_curso",
   "porcentaje": 0,
   "actualizado": "2026-12-09",
   "actividades": [
@@ -12,9 +12,9 @@
       "titulo": "ADK: de los conceptos básicos a los agentes multiherramienta",
       "tipo": "codelab",
       "obligatoria": true,
-      "estado": "pendiente",
-      "fecha": null,
-      "evidencia": "",
+      "estado": "en_curso",
+      "fecha": "2026-12-09",
+      "evidencia": "notas/01-multiherramienta.md",
       "url": "https://codelabs.developers.google.com/multi-tool-ai-agent-adk"
     },
     {
